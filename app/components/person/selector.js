@@ -50,12 +50,16 @@ export default class PersonSelectorComponent extends Component {
   @action
   async onCreateNewPerson(input) {
     this.searchFormInput = input;
+    let formDefinitionId = CREATE_PERSON_FORM_ID;
+    const isCustomOrgaan =
+      await this.args.bestuursorgaanIT?.hasCustomBestuursorgaanClassificatie;
 
-    // TODO only if limburg, but check how we do this
+    if (isCustomOrgaan) {
+      formDefinitionId = CREATE_PERSON_NOPII_FORM_ID;
+    }
+
     this.createPersonFormDefinition =
-      await this.semanticFormRepository.getFormDefinition(
-        CREATE_PERSON_NOPII_FORM_ID
-      );
+      await this.semanticFormRepository.getFormDefinition(formDefinitionId);
     this.creatingPerson = true;
   }
 
@@ -67,6 +71,7 @@ export default class PersonSelectorComponent extends Component {
 
     this.selectNewPerson = true;
   }
+
   @action
   cancelEdit() {
     this.closeModal();
