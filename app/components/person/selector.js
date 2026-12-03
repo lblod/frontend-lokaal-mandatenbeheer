@@ -5,7 +5,10 @@ import { tracked } from '@glimmer/tracking';
 import { service } from '@ember/service';
 import { action } from '@ember/object';
 
-import { CREATE_PERSON_FORM_ID } from 'frontend-lmb/utils/well-known-ids';
+import {
+  CREATE_PERSON_FORM_ID,
+  CREATE_PERSON_NOPII_FORM_ID,
+} from 'frontend-lmb/utils/well-known-ids';
 
 import { v4 as uuid } from 'uuid';
 
@@ -47,9 +50,11 @@ export default class PersonSelectorComponent extends Component {
   @action
   async onCreateNewPerson(input) {
     this.searchFormInput = input;
+
+    // TODO only if limburg, but check how we do this
     this.createPersonFormDefinition =
       await this.semanticFormRepository.getFormDefinition(
-        CREATE_PERSON_FORM_ID
+        CREATE_PERSON_NOPII_FORM_ID
       );
     this.creatingPerson = true;
   }

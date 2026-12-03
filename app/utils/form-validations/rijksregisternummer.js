@@ -14,6 +14,10 @@ const BIS_MONTH_INCREMENT_GENDER_KNOWN = 40;
 const mod97 = (input) => String(97 - (Number(input) % 97)).padStart(2, '0');
 
 export function isValidRijksregisternummer(nrn) {
+  if (nrn === undefined) {
+    // separate check if it is filled in
+    return true;
+  }
   if (!(typeof nrn === 'string' && nrn.trim().length > 0)) {
     return false;
   }
@@ -102,6 +106,9 @@ export function isGenderKnown(nrn) {
 }
 
 function normalize(nrn) {
+  if (nrn === undefined) {
+    return undefined;
+  }
   if (typeof nrn === 'string') {
     return nrn.replace(/[^\d]+/g, '');
   }
@@ -112,6 +119,9 @@ function normalize(nrn) {
 }
 
 export function parse(nrn) {
+  if (nrn === undefined) {
+    return undefined;
+  }
   if (typeof nrn === 'string') {
     const normalizedNrn = normalize(nrn);
     const birthDateString = normalizedNrn.slice(0, 6); // Eg. '860814' from '86081441359'
@@ -130,8 +140,9 @@ export function parse(nrn) {
   throw new Error('Could not parse nrn of invalid type');
 }
 
-export const rijksregisternummerValidation = (value) =>
-  isValidRijksregisternummer(value.value);
+export const rijksregisternummerValidation = (value) => {
+  return isValidRijksregisternummer(value.value);
+};
 
 export const isUniqueRijksregisternummer = async (literals) => {
   if (literals?.length === 0) {

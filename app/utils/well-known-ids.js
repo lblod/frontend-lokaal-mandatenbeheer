@@ -18,6 +18,7 @@ export const GEMEENTE_BESTUURSORGANEN_CONCEPT_SCHEME =
 export const OTHER_BESTUURSORGANEN_CONCEPT_SCHEME =
   '72fa7be9-c329-4531-be1f-89488bda2041';
 export const CREATE_PERSON_FORM_ID = 'persoon';
+export const CREATE_PERSON_NOPII_FORM_ID = 'persoon-nopii';
 export const BESTUURSORGAAN_FORM_ID = 'bestuursorgaan';
 export const BESTUURSPERIODE_FORM_ID = 'bestuursperiode';
 export const BESTUURSEENHEID_CONTACT_FORM_ID = 'bestuurseenheid-contact';

@@ -54,7 +54,7 @@ export default class RDFGeboorteInput extends InputFieldComponent {
       undefined,
       this.storeOptions.sourceGraph
     )?.value;
-    if (isValidRijksregisternummer(rrnString)) {
+    if (rrnString && isValidRijksregisternummer(rrnString)) {
       const dateString = getBirthDate(rrnString);
       if (dateString) {
         this.date = new Date(dateString);
