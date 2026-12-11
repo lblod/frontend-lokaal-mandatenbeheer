@@ -1,64 +1,45 @@
-<AuDataTable
-  @content={{@content}}
-  @noDataMessage="Geen organen gevonden"
+<AdvancedTable
+  @model={{@content}}
+  @columns={{this.columns}}
   @sort={{@sort}}
   @page={{@page}}
   @size={{@size}}
-  as |t|
+  @onSortChange={{@onSortChange}}
+  @onPageChange={{@onPageChange}}
+  @onSizeChange={{@onSizeChange}}
 >
-  <t.content as |c|>
-    <c.header>
-      <AuDataTableThSortable
-        @field="naam"
-        @currentSorting={{@sort}}
-        @label="Orgaan"
-      />
-      <AuDataTableThSortable
-        @field="classificatie.label"
-        @currentSorting={{@sort}}
-        @label="Type"
-      />
-      <th>Aantal leden</th>
-      <AuDataTableThSortable
-        @field="deactivatedAt"
-        @currentSorting={{@sort}}
-        @label="Einddatum"
-      />
-      <th>Status orgaan</th>
-    </c.header>
-
-    <c.body as |row|>
-      <td>
-        <LinkTo
-          @route={{@editRoute}}
-          @model={{row.id}}
-          @query={{hash bestuursperiode=@bestuursperiodeId}}
-          class="au-c-link"
-        >
-          {{row.naam}}
-        </LinkTo>
-      </td>
-      <td>{{row.classificatie.label}}</td>
-      <td>{{await row.nbMembers}}</td>
-      <td>
-        {{moment-format row.deactivatedAt "DD-MM-YYYY"}}</td>
-      <td>
-        {{#if (await row.isDecretaal)}}
-          <AuPill>
-            Standaard
+  <:cell as |row column|>
+    {{#if (eq column.key "naam")}}
+      <LinkTo
+        @route={{@editRoute}}
+        @model={{row.id}}
+        @query={{hash bestuursperiode=@bestuursperiodeId}}
+        class="au-c-link"
+      >
+        {{row.naam}}
+      </LinkTo>
+    {{else if (eq column.key "classificatie")}}
+      {{row.classificatie.label}}
+    {{else if (eq column.key "aantalLeden")}}
+      {{await row.nbMembers}}
+    {{else if (eq column.key "deactivatedAt")}}
+      {{moment-format row.deactivatedAt "DD-MM-YYYY"}}
+    {{else if (eq column.key "status")}}
+      {{#if (await row.isDecretaal)}}
+        <AuPill>
+          Standaard
+        </AuPill>
+      {{else}}
+        {{#if row.isActive}}
+          <AuPill @skin="success">
+            Actief
           </AuPill>
         {{else}}
-          {{#if row.isActive}}
-            <AuPill @skin="success">
-              Actief
-            </AuPill>
-          {{else}}
-            <AuPill @skin="error">
-              Inactief
-            </AuPill>
-          {{/if}}
+          <AuPill @skin="error">
+            Inactief
+          </AuPill>
         {{/if}}
-      </td>
-    </c.body>
-  </t.content>
-</AuDataTable>
+      {{/if}}
+    {{/if}}
+  </:cell>
+</AdvancedTable>
