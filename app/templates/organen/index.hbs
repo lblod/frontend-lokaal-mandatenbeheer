@@ -88,6 +88,9 @@
           @sort={{this.sort}}
           @page={{this.page}}
           @size={{this.size}}
+          @onSortChange={{fn (mut this.sort)}}
+          @onPageChange={{fn (mut this.page)}}
+          @onSizeChange={{fn (mut this.size)}}
           @bestuursperiodeId={{this.bestuursperiode}}
           @editRoute="organen.orgaan.mandatarissen"
         />
