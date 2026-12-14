@@ -1,3 +1,14 @@
+<div class="au-u-flex au-u-flex--justify-end au-u-margin-bottom-tiny">
+  <AuButton
+    @skin="link"
+    @icon="gear"
+    @iconAlignment="left"
+    {{on "click" this.openColumnModal}}
+  >
+    Configureer kolommen
+  </AuButton>
+</div>
+
 <AdvancedTable
   @model={{@content}}
   @columns={{this.columns}}
@@ -43,3 +54,9 @@
     {{/if}}
   </:cell>
 </AdvancedTable>
+
+<ConfigurableColumns::Modal
+  @isModalOpen={{this.isColumnModalOpen}}
+  @closeModal={{this.closeColumnModal}}
+  @context={{this.context}}
+/>
