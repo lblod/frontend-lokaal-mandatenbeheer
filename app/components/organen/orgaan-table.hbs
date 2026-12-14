@@ -1,4 +1,4 @@
-<div class="au-u-flex au-u-flex--justify-end au-u-margin-bottom-tiny">
+<div class="au-u-flex au-u-flex--end au-u-margin-bottom-tiny au-u-margin-top-tiny">
   <AuButton
     @skin="link"
     @icon="gear"
@@ -12,6 +12,7 @@
 <AdvancedTable
   @model={{@content}}
   @columns={{this.columns}}
+  @noDataMessage="Geen organen gevonden"
   @sort={{@sort}}
   @page={{@page}}
   @size={{@size}}
@@ -59,4 +60,5 @@
   @isModalOpen={{this.isColumnModalOpen}}
   @closeModal={{this.closeColumnModal}}
   @context={{this.context}}
+  @canEditFixedColumn={{true}}
 />
