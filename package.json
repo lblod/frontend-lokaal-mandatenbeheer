@@ -39,7 +39,7 @@
     "ember-power-select": "Some addons bring in v6, this can be removed once those support v7 as well"
   },
   "devDependencies": {
-    "@appuniversum/ember-appuniversum": "^3.7.0",
+    "@appuniversum/ember-appuniversum": "^3.19.0",
     "@babel/core": "^7.25.2",
     "@babel/eslint-parser": "^7.25.1",
     "@babel/plugin-proposal-decorators": "^7.24.7",
@@ -55,7 +55,7 @@
     "@glimmer/component": "^1.1.2",
     "@glimmer/tracking": "^1.1.2",
     "@lblod/ember-acmidm-login": "2.1.0",
-    "@lblod/ember-advanced-table": "^0.0.1",
+    "@lblod/ember-advanced-table": "file:.yalc/@lblod/ember-advanced-table",
     "@lblod/ember-environment-banner": "^0.6.0",
     "@lblod/ember-mock-login": "^0.10.2",
     "@lblod/ember-submission-form-fields": "~3.4.0",
@@ -89,6 +89,7 @@
     "ember-cli-terser": "^4.0.2",
     "ember-click-outside": "^6.1.0",
     "ember-concurrency": "^5.0.0",
+    "ember-drag-sort": "^5.0.1",
     "ember-data": "~5.3.9",
     "ember-fetch": "^8.1.2",
     "ember-file-upload": "^9.0.0",
