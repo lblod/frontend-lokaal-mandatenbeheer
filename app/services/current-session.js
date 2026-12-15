@@ -136,6 +136,9 @@ export default class CurrentSessionService extends Service {
     if (this.isAdmin && this.impersonation.isImpersonating) {
       return false;
     }
+    if (this.session.isMockLoginSession) {
+      return false;
+    }
     return this.group.isLokaalBeheerd;
   }
 
