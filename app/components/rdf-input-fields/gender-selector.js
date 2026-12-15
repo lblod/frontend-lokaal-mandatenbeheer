@@ -45,7 +45,11 @@ export default class RDFGenderSelector extends RdfInputFieldsConceptSchemeSelect
       undefined,
       this.storeOptions.sourceGraph
     )?.value;
-    if (isValidRijksregisternummer(rrnString) && isGenderKnown(rrnString)) {
+    if (
+      rrnString &&
+      isValidRijksregisternummer(rrnString) &&
+      isGenderKnown(rrnString)
+    ) {
       const male = {
         subject: new NamedNode(
           'http://publications.europa.eu/resource/authority/human-sex/MALE'

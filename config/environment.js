@@ -33,9 +33,9 @@ module.exports = function (environment) {
       switchRedirectUrl: '{{ACMIDM_SWITCH_REDIRECT_URL}}',
     },
     features: {
-      'custom-organen': false,
+      'custom-organen': true,
       politieraad: false,
-      'editable-forms': false,
+      'editable-forms': true,
       'can-create-custom-form-field': false,
       'shacl-report': true,
     },
