@@ -133,6 +133,9 @@ export default class CurrentSessionService extends Service {
   }
 
   get isLokaalBeheerd() {
+    if (this.isAdmin && this.impersonation.isImpersonating) {
+      return false;
+    }
     return this.group.isLokaalBeheerd;
   }
 
