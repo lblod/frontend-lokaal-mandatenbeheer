@@ -1,6 +1,6 @@
 steps:
   install:
-    image: madnificent/ember:4.12.1-node_18
+    image: madnificent/ember:5.12-node_18
     commands:
       - npm ci
   release:
