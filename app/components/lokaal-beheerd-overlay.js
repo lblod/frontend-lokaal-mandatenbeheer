@@ -12,6 +12,7 @@ export default class LokaalBeheerdOverlayComponent extends Component {
   get modalOpen() {
     return (
       Boolean(this.currentSession.group?.isLokaalBeheerd) &&
+      !this.currentSession.isLokaalBeheerd &&
       this.acceptedUrl !== this.router.currentURL
     );
   }
