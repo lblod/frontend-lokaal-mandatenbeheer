@@ -3,6 +3,7 @@
 <AuApp class="{{if this.showEnvironment 'au-c-app--environment'}}">
   <AuModalContainer />
   <GlobalSystemNotification />
+  <LokaalBeheerdOverlay />
   {{#if this.showEnvironment}}
     <EnvironmentBanner
       @applicationName="Lokaal Mandatenbeheer"

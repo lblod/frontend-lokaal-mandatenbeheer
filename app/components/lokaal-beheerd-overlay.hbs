@@ -1,0 +1,20 @@
+<AuModal
+  @modalOpen={{this.modalOpen}}
+  @closable={{false}}
+  @title="Lokaal beheerde organisatie"
+>
+  <:body>
+    <p>
+      Mandaten voor deze bestuurseenheid worden lokaal beheerd, dit betekent dat
+      deze niet editeerbaar zijn op de centrale applicatie voor lokaal
+      mandatenbeheer. Je ziet deze pagina enkel omdat je aan het impersoneren
+      bent of met een mock-login bent aangemeld. Wijzigingen die je hier
+      doorvoert worden niet correct verwerkt in het lokale systeem.
+    </p>
+  </:body>
+  <:footer>
+    <AuButtonGroup class="au-u-flex au-u-flex--end">
+      <AuButton {{on "click" this.accept}}>Ik begrijp het risico</AuButton>
+    </AuButtonGroup>
+  </:footer>
+</AuModal>
